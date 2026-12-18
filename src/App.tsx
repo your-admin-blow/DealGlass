@@ -1,6 +1,10 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
+import SearchPage from './pages/SearchPage';
+import CategoryPage from './pages/CategoryPage';
+import ProductDetailsPage from './pages/ProductDetailsPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function ComingSoon({ title }: { title: string }) {
   return (
@@ -21,11 +25,11 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="search" element={<ComingSoon title="Search results" />} />
-        <Route path="category/:categoryId" element={<ComingSoon title="Category" />} />
-        <Route path="product/:slug" element={<ComingSoon title="Product details" />} />
+        <Route path="search" element={<SearchPage />} />
+        <Route path="category/:categoryId" element={<CategoryPage />} />
+        <Route path="product/:slug" element={<ProductDetailsPage />} />
         <Route path="admin" element={<ComingSoon title="Admin dashboard" />} />
-        <Route path="*" element={<ComingSoon title="Page not found" />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

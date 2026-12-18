@@ -1,18 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Gamepad2, Headphones, Laptop, Smartphone, Tv, Watch } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import type { CategoryIconKey } from '../../types/product';
 import { categories } from '../../data/categories';
+import { CATEGORY_ICONS } from '../../lib/categoryIcons';
 import { useProducts } from '../../context/ProductContext';
-
-const ICONS: Record<CategoryIconKey, LucideIcon> = {
-  smartphone: Smartphone,
-  laptop: Laptop,
-  headphones: Headphones,
-  watch: Watch,
-  tv: Tv,
-  gamepad: Gamepad2,
-};
 
 export default function CategoryGrid() {
   const { products } = useProducts();
@@ -26,7 +15,7 @@ export default function CategoryGrid() {
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {categories.map((c) => {
-          const Icon = ICONS[c.icon];
+          const Icon = CATEGORY_ICONS[c.icon];
           const count = products.filter((p) => p.categoryId === c.id).length;
           return (
             <Link
